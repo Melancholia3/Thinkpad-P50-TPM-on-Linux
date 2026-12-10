@@ -2,7 +2,7 @@
 
 ## Status
 ### December 10 2026
-Research Started, Neither the cause nor a solution has been found yet
+Research Started, Neither the cause nor a solution has been found yet (See [more detailed status](docs/status.md) )
 
 ## About
 

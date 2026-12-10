@@ -32,13 +32,59 @@ This section collects official documentation, technical reports, community discu
   https://lists.openwall.net/linux-kernel/2026/07/27/203  
   Intel's response discussing the need to identify the root cause before introducing a permanent kernel workaround.
 
-## 4. Notes on related hardware
+## 4. ACPI Table References
 
-The ThinkPad P50s reports are included as related research, not as direct evidence that the ThinkPad P50 has the same root cause. The P50 and P50s are different models.
+- **Debian Bug #898825: Linux image 4.16, KMS/graphics not working on Lenovo ThinkPad P50**  
+  https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=898825  
+  Contains ACPI table metadata from a ThinkPad P50 with firmware identifier `TP-N1E`. The report provides a useful reference for comparing ACPI table signatures and firmware versions.
 
-Likewise, similar DMAR fault messages do not necessarily imply identical hardware behavior or firmware defects.
+- **P50 OpenCore Hackintosh Configuration**  
+  https://github.com/midi1996/P50-opencore-hackintosh  
+  Community-maintained OpenCore configuration for the ThinkPad P50, including ACPI-related files and modifications. Useful as supplementary material for examining the platform's ACPI namespace.
 
-## 5. Scope
+- **UEFI Forum, ACPI Specification 6.6**  
+  https://uefi.org/specs/ACPI/6.6/  
+  Official specification describing ACPI tables, namespaces, devices, operation regions, and related firmware interfaces.
+
+**Note:** The Debian report describes a different ThinkPad P50 firmware version (`N1EET77W 1.50`). The system investigated in this repository uses `N1EETA2W 1.75`. These references should therefore be treated as comparative material, not as evidence that both systems have identical ACPI tables.
+
+## 5. Technical Specifications and Linux Documentation
+
+### Intel VT-d / IOMMU
+
+- **Intel Virtualization Technology for Directed I/O (VT-d) Architecture Specification**  
+  https://cdrdv2-public.intel.com/671081/vt-directed-io-spec.pdf  
+  Official Intel specification describing DMA remapping, interrupt remapping, I/O translation structures, and the hardware architecture of Intel VT-d.
+
+### TPM 2.0
+
+- **Trusted Computing Group, TPM 2.0 Library Specification**  
+  https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification  
+  Official specification defining TPM 2.0 architecture, structures, commands, and behavior.
+
+- **TCG PC Client Platform TPM Profile (PTP) Specification**  
+  https://www.trustedcomputinggroup.org/resources/documents/pc-client-platform-tpm-profile-ptp-specification  
+  Defines TPM functionality and communication interfaces for PC client platforms, including hardware and firmware integration requirements.
+
+- **TCG PC Client Specific Platform Firmware Profile Specification**  
+  https://www.trustedcomputinggroup.org/resources/documents/pc-client-specific-platform-firmware-profile-specification  
+  Describes platform firmware requirements for initializing and interacting with TPM 2.0 devices in PC client systems.
+
+### Linux Kernel Documentation
+
+- **Linux Kernel, TPM Subsystem Documentation**  
+  https://docs.kernel.org/security/tpm/  
+  Documentation covering the Linux TPM subsystem, TPM event logs, security, and related driver interfaces.
+
+- **Linux Kernel, ACPI Support**  
+  https://docs.kernel.org/firmware-guide/acpi/  
+  Technical documentation about ACPI support in Linux, including namespace representation, device enumeration, and debugging facilities.
+
+- **Linux Kernel, Kernel Command-line Parameters**  
+  https://docs.kernel.org/admin-guide/kernel-parameters.html  
+  Official reference for kernel boot parameters, including `intel_iommu=on` and `intel_iommu=off`.
+
+## 6. Scope
 
 These references support the investigation of Intel VT-d/IOMMU, TPM 2.0, ACPI/DMAR, and related platform behavior.
 
