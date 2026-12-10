@@ -1,0 +1,4 @@
+===== tpm0 =====
+Device: /sys/devices/LNXSYSTM:00/LNXSYBUS:00/MSFT0101:00/tpm/tpm0
+Driver: /sys/bus/acpi/drivers/tpm_crb
+

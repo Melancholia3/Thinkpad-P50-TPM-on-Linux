@@ -1,0 +1,9 @@
+===== TPM AND ACPI MEMORY REGIONS =====
+478ec000-478f9fff : ACPI Tables
+4bdc2000-4bdc2fff : ACPI Non-volatile Storage
+57f29000-57fbdfff : ACPI Non-volatile Storage
+57fbe000-57ffdfff : ACPI Tables
+57fff000-580fffff : Reserved
+  57fff000-57ffffff : MSFT0101:00
+    57fff000-57ffffff : MSFT0101:00
+fed40000-fed40fff : MSFT0101:00

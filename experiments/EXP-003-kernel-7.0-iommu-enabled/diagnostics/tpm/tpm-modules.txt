@@ -1,0 +1,36 @@
+===== TPM MODULES =====
+
+===== TPM DRIVERS =====
+===== tpm =====
+name:           tpm
+filename:       (builtin)
+license:        GPL
+file:           drivers/char/tpm/tpm
+version:        2.0
+description:    TPM Driver
+author:         Leendert van Doorn <leendert@watson.ibm.com>
+parm:           disable_pcr_integrity:Disable integrity protection of TPM2_PCR_Extend (bool)
+parm:           suspend_pcr:PCR to use for dummy writes to facilitate flush on suspend. (uint)
+
+===== tpm_crb =====
+name:           tpm_crb
+filename:       (builtin)
+license:        GPL
+file:           drivers/char/tpm/tpm_crb
+version:        0.1
+description:    TPM2 Driver
+author:         Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
+
+===== tpm_tis =====
+name:           tpm_tis
+filename:       (builtin)
+license:        GPL
+file:           drivers/char/tpm/tpm_tis
+version:        2.0
+description:    TPM Driver
+author:         Leendert van Doorn <leendert@watson.ibm.com>
+parm:           interrupts:Enable interrupts (bool)
+parm:           itpm:Force iTPM workarounds (found on some Lenovo laptops) (bool)
+parm:           force:Force device probe rather than using ACPI entry (bool)
+parm:           hid:Set additional specific HID for this driver to probe (string)
+

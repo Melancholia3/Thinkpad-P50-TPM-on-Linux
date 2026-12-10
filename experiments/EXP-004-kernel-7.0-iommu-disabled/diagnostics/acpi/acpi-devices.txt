@@ -1,0 +1,620 @@
+===== ACPI0003:00 =====
+hid: ACPI0003
+status: 15
+modalias: acpi:ACPI0003:
+path: \_SB_.PCI0.LPC_.EC__.AC__
+
+===== device:00 =====
+path: \_SB_.PCI0.LPC_
+adr: 0x001f0000
+
+===== device:01 =====
+path: \_SB_.PCI0.PEG0
+adr: 0x00010000
+
+===== device:02 =====
+path: \_SB_.PCI0.PEG0.PEGP.LCD0
+adr: 0x8000a450
+
+===== device:03 =====
+path: \_SB_.PCI0.PEG0.PEGP.DP0_
+adr: 0x80006340
+
+===== device:04 =====
+path: \_SB_.PCI0.PEG1
+adr: 0x00010001
+
+===== device:05 =====
+path: \_SB_.PCI0.PEG1.PEGP
+adr: 0x00000000
+
+===== device:06 =====
+path: \_SB_.PCI0.PEG2
+adr: 0x00010002
+
+===== device:07 =====
+path: \_SB_.PCI0.PEG2.PEGP
+adr: 0x00000000
+
+===== device:08 =====
+path: \_SB_.PCI0.GFX0.DD01
+adr: 0x00000100
+
+===== device:09 =====
+path: \_SB_.PCI0.GFX0.DD02
+adr: 0x00000002
+
+===== device:0a =====
+path: \_SB_.PCI0.GFX0.DD03
+adr: 0x00000200
+
+===== device:0b =====
+path: \_SB_.PCI0.GFX0.DD04
+adr: 0x00000004
+
+===== device:0c =====
+path: \_SB_.PCI0.GFX0.DD05
+adr: 0x00000005
+
+===== device:0d =====
+path: \_SB_.PCI0.GFX0.DD06
+adr: 0x00000006
+
+===== device:0e =====
+path: \_SB_.PCI0.GFX0.DD07
+adr: 0x00000007
+
+===== device:0f =====
+path: \_SB_.PCI0.GFX0.DD08
+adr: 0x00000008
+
+===== device:10 =====
+path: \_SB_.PCI0.GFX0.DD09
+adr: 0x00000009
+
+===== device:11 =====
+path: \_SB_.PCI0.GFX0.DD0A
+adr: 0x0000000a
+
+===== device:12 =====
+path: \_SB_.PCI0.GFX0.DD0B
+adr: 0x0000000b
+
+===== device:13 =====
+path: \_SB_.PCI0.GFX0.DD0C
+adr: 0x0000000c
+
+===== device:14 =====
+path: \_SB_.PCI0.GFX0.DD0D
+adr: 0x0000000d
+
+===== device:15 =====
+path: \_SB_.PCI0.GFX0.DD0E
+adr: 0x0000000e
+
+===== device:16 =====
+path: \_SB_.PCI0.GFX0.DD0F
+adr: 0x0000000f
+
+===== device:17 =====
+path: \_SB_.PCI0.GFX0.DD1F
+adr: 0x00000400
+
+===== device:18 =====
+status: 0
+path: \_SB_.PCI0.GFX0.SKC0
+adr: 0x0000ca00
+
+===== device:19 =====
+path: \_SB_.PCI0.IGBE
+adr: 0x001f0006
+
+===== device:1a =====
+path: \_SB_.PCI0.EXP1
+adr: 0x001c0000
+
+===== device:1b =====
+path: \_SB_.PCI0.EXP1.PXSX
+adr: 0x00000000
+
+===== device:1c =====
+path: \_SB_.PCI0.EXP1.SLOT
+adr: 0x00000000
+
+===== device:1d =====
+path: \_SB_.PCI0.EXP3
+adr: 0x001c0002
+
+===== device:1e =====
+path: \_SB_.PCI0.EXP3.PXSX
+adr: 0x00000000
+
+===== device:1f =====
+path: \_SB_.PCI0.EXP4
+adr: 0x001c0003
+
+===== device:20 =====
+path: \_SB_.PCI0.EXP4.PXSX
+adr: 0x00000000
+
+===== device:21 =====
+path: \_SB_.PCI0.EXP5
+adr: 0x001c0004
+
+===== device:22 =====
+path: \_SB_.PCI0.EXP5.PXSX
+adr: 0x00000000
+
+===== device:23 =====
+path: \_SB_.PCI0.EXP5.SLOT
+adr: 0x00000000
+
+===== device:24 =====
+path: \_SB_.PCI0.EXP5.HRUS
+adr: 0x00000000
+
+===== device:25 =====
+path: \_SB_.PCI0.RP09
+adr: 0x001d0000
+
+===== device:26 =====
+path: \_SB_.PCI0.RP09.PXSX
+adr: 0x00000000
+
+===== device:27 =====
+path: \_SB_.PCI0.EX13
+adr: 0x001d0004
+
+===== device:28 =====
+path: \_SB_.PCI0.EX13.PXSX
+adr: 0x00000000
+
+===== device:29 =====
+path: \_SB_.PCI0.EX17
+adr: 0x001b0000
+
+===== device:2a =====
+path: \_SB_.PCI0.EX17.PXSX
+adr: 0x00000000
+
+===== device:2b =====
+path: \_SB_.PCI0.SAT1
+adr: 0x00170000
+
+===== device:2c =====
+path: \_SB_.PCI0.SAT1.PRT0
+adr: 0x0000ffff
+
+===== device:2d =====
+path: \_SB_.PCI0.SAT1.NVM1
+adr: 0x00c1ffff
+
+===== device:2e =====
+path: \_SB_.PCI0.SAT1.NVM2
+adr: 0x00c2ffff
+
+===== device:2f =====
+path: \_SB_.PCI0.SAT1.NVM3
+adr: 0x00c3ffff
+
+===== device:30 =====
+path: \_SB_.PCI0.SAT1.PRT1
+adr: 0x0001ffff
+
+===== device:31 =====
+path: \_SB_.PCI0.SAT1.PRT2
+adr: 0x0002ffff
+
+===== device:32 =====
+path: \_SB_.PCI0.SAT1.PRT3
+adr: 0x0003ffff
+
+===== device:33 =====
+path: \_SB_.PCI0.SAT1.PRT4
+adr: 0x0004ffff
+
+===== device:34 =====
+path: \_SB_.PCI0.SMBU
+adr: 0x001f0004
+
+===== device:35 =====
+path: \_SB_.PCI0.XHCI
+adr: 0x00140000
+
+===== device:36 =====
+path: \_SB_.PCI0.XHCI.URTH
+adr: 0x00000000
+
+===== device:37 =====
+path: \_SB_.PCI0.XHCI.URTH.HSP0
+adr: 0x00000001
+
+===== device:38 =====
+path: \_SB_.PCI0.XHCI.URTH.HSP1
+adr: 0x00000002
+
+===== device:39 =====
+path: \_SB_.PCI0.XHCI.URTH.HSP2
+adr: 0x00000003
+
+===== device:3a =====
+path: \_SB_.PCI0.XHCI.URTH.HSP3
+adr: 0x00000004
+
+===== device:3b =====
+path: \_SB_.PCI0.XHCI.URTH.HSP4
+adr: 0x00000005
+
+===== device:3c =====
+path: \_SB_.PCI0.XHCI.URTH.HSP5
+adr: 0x00000006
+
+===== device:3d =====
+path: \_SB_.PCI0.XHCI.URTH.HSP6
+adr: 0x00000007
+
+===== device:3e =====
+path: \_SB_.PCI0.XHCI.URTH.HSP7
+adr: 0x00000008
+
+===== device:3f =====
+status: 15
+path: \_SB_.PCI0.XHCI.URTH.HSP7.WCAM
+adr: 0x00000008
+
+===== device:40 =====
+path: \_SB_.PCI0.XHCI.URTH.HSP8
+adr: 0x00000009
+
+===== device:41 =====
+path: \_SB_.PCI0.XHCI.URTH.HSP9
+adr: 0x0000000a
+
+===== device:42 =====
+path: \_SB_.PCI0.XHCI.URTH.HSPA
+adr: 0x0000000b
+
+===== device:43 =====
+path: \_SB_.PCI0.XHCI.URTH.HSPB
+adr: 0x0000000c
+
+===== device:44 =====
+path: \_SB_.PCI0.XHCI.URTH.HSPC
+adr: 0x0000000d
+
+===== device:45 =====
+path: \_SB_.PCI0.XHCI.URTH.HSPD
+adr: 0x0000000e
+
+===== device:46 =====
+path: \_SB_.PCI0.XHCI.URTH.SSP0
+adr: 0x00000011
+
+===== device:47 =====
+path: \_SB_.PCI0.XHCI.URTH.SSP1
+adr: 0x00000012
+
+===== device:48 =====
+path: \_SB_.PCI0.XHCI.URTH.SSP2
+adr: 0x00000013
+
+===== device:49 =====
+path: \_SB_.PCI0.XHCI.URTH.SSP3
+adr: 0x00000014
+
+===== device:4a =====
+path: \_SB_.PCI0.XHCI.URTH.SSP4
+adr: 0x00000015
+
+===== device:4b =====
+path: \_SB_.PCI0.XHCI.URTH.SSP5
+adr: 0x00000016
+
+===== device:4c =====
+path: \_SB_.PCI0.XHCI.URTH.SSP6
+adr: 0x00000017
+
+===== device:4d =====
+path: \_SB_.PCI0.XHCI.URTH.SSP7
+adr: 0x00000018
+
+===== device:4e =====
+path: \_SB_.PCI0.XHCI.URTH.SSP8
+adr: 0x00000019
+
+===== device:4f =====
+path: \_SB_.PCI0.XHCI.URTH.SSP9
+adr: 0x0000001a
+
+===== device:50 =====
+path: \_SB_.PCI0.HDEF
+adr: 0x001f0003
+
+===== device:51 =====
+path: \_SB_.PCI0.PPMC
+adr: 0x001f0002
+
+===== INT0E0C:00 =====
+hid: INT0E0C
+status: 0
+modalias: path: \_SB_.EPC_
+
+===== INT3394:00 =====
+hid: INT3394
+modalias: acpi:INT3394:PNP0C02:
+path: \_SB_.PTMD
+
+===== INT3470:00 =====
+hid: INT3470
+status: 0
+modalias: path: \_SB_.SKC0
+
+===== LEN005B:00 =====
+hid: LEN005B
+modalias: acpi:LEN005B:PNP0F13:
+path: \_SB_.PCI0.LPC_.MOU_
+
+===== LEN0068:00 =====
+hid: LEN0068
+status: 15
+modalias: acpi:LEN0068:
+path: \_SB_.PCI0.LPC_.EC__.HKEY
+
+===== LEN0071:00 =====
+hid: LEN0071
+modalias: acpi:LEN0071:PNP0303:
+path: \_SB_.PCI0.LPC_.KBD_
+
+===== LNXCPU:00 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU0
+
+===== LNXCPU:01 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU1
+
+===== LNXCPU:02 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU2
+
+===== LNXCPU:03 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU3
+
+===== LNXCPU:04 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU4
+
+===== LNXCPU:05 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU5
+
+===== LNXCPU:06 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU6
+
+===== LNXCPU:07 =====
+hid: LNXCPU
+modalias: acpi:LNXCPU:
+path: \_PR_.CPU7
+
+===== LNXPOWER:00 =====
+hid: LNXPOWER
+status: 1
+modalias: acpi:LNXPOWER:
+path: \_SB_.PCI0.LPC_.EC__.PUBS
+
+===== LNXPOWER:01 =====
+hid: LNXPOWER
+status: 1
+modalias: acpi:LNXPOWER:
+path: \_SB_.PCI0.PEG0.PG00
+
+===== LNXPOWER:02 =====
+hid: LNXPOWER
+status: 1
+modalias: acpi:LNXPOWER:
+path: \_SB_.PCI0.PEG1.PG01
+
+===== LNXPOWER:03 =====
+hid: LNXPOWER
+status: 1
+modalias: acpi:LNXPOWER:
+path: \_SB_.PCI0.PEG2.PG02
+
+===== LNXPWRBN:00 =====
+hid: LNXPWRBN
+modalias: acpi:LNXPWRBN:
+
+===== LNXSYBUS:00 =====
+hid: LNXSYBUS
+modalias: acpi:LNXSYBUS:
+path: \_SB_
+
+===== LNXSYBUS:01 =====
+hid: LNXSYBUS
+modalias: acpi:LNXSYBUS:
+path: \_TZ_
+
+===== LNXSYSTM:00 =====
+hid: LNXSYSTM
+modalias: acpi:LNXSYSTM:
+path: \
+
+===== LNXTHERM:00 =====
+hid: LNXTHERM
+modalias: acpi:LNXTHERM:
+path: \_TZ_.THM0
+
+===== LNXVIDEO:00 =====
+hid: LNXVIDEO
+status: 15
+modalias: acpi:LNXVIDEO:
+path: \_SB_.PCI0.PEG0.PEGP
+adr: 0x00000000
+
+===== LNXVIDEO:01 =====
+hid: LNXVIDEO
+modalias: acpi:LNXVIDEO:
+path: \_SB_.PCI0.GFX0
+adr: 0x00020000
+
+===== MSFT0101:00 =====
+hid: MSFT0101
+status: 15
+modalias: acpi:MSFT0101:
+path: \_SB_.TPM_
+
+===== PNP0000:00 =====
+hid: PNP0000
+modalias: acpi:PNP0000:
+path: \_SB_.PCI0.LPC_.PIC_
+
+===== PNP0100:00 =====
+hid: PNP0100
+modalias: acpi:PNP0100:
+path: \_SB_.PCI0.LPC_.TIMR
+
+===== PNP0103:00 =====
+hid: PNP0103
+status: 15
+modalias: acpi:PNP0103:
+path: \_SB_.PCI0.LPC_.HPET
+
+===== PNP0200:00 =====
+hid: PNP0200
+modalias: acpi:PNP0200:
+path: \_SB_.PCI0.LPC_.DMAC
+
+===== PNP0800:00 =====
+hid: PNP0800
+modalias: acpi:PNP0800:
+path: \_SB_.PCI0.LPC_.SPKR
+
+===== PNP0A08:00 =====
+hid: PNP0A08
+modalias: acpi:PNP0A08:PNP0A03:
+path: \_SB_.PCI0
+adr: 0x00000000
+
+===== PNP0B00:00 =====
+hid: PNP0B00
+modalias: acpi:PNP0B00:
+path: \_SB_.PCI0.LPC_.RTC_
+
+===== PNP0C01:00 =====
+hid: PNP0C01
+modalias: acpi:PNP0C01:
+path: \_SB_.MEM_
+
+===== PNP0C02:00 =====
+hid: PNP0C02
+modalias: acpi:PNP0C02:
+path: \_SB_.PCI0.LPC_.SIO_
+
+===== PNP0C04:00 =====
+hid: PNP0C04
+modalias: acpi:PNP0C04:
+path: \_SB_.PCI0.LPC_.FPU_
+
+===== PNP0C09:00 =====
+hid: PNP0C09
+modalias: acpi:PNP0C09:
+path: \_SB_.PCI0.LPC_.EC__
+
+===== PNP0C0A:00 =====
+hid: PNP0C0A
+status: 31
+modalias: acpi:PNP0C0A:
+path: \_SB_.PCI0.LPC_.EC__.BAT0
+
+===== PNP0C0A:01 =====
+hid: PNP0C0A
+status: 0
+modalias: path: \_SB_.PCI0.LPC_.EC__.BAT1
+
+===== PNP0C0D:00 =====
+hid: PNP0C0D
+modalias: acpi:PNP0C0D:
+path: \_SB_.LID_
+
+===== PNP0C0E:00 =====
+hid: PNP0C0E
+modalias: acpi:PNP0C0E:
+path: \_SB_.SLPB
+
+===== PNP0C0F:00 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKA
+
+===== PNP0C0F:01 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKB
+
+===== PNP0C0F:02 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKC
+
+===== PNP0C0F:03 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKD
+
+===== PNP0C0F:04 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKE
+
+===== PNP0C0F:05 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKF
+
+===== PNP0C0F:06 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKG
+
+===== PNP0C0F:07 =====
+hid: PNP0C0F
+status: 9
+modalias: acpi:PNP0C0F:
+path: \_SB_.LNKH
+
+===== PNP0C14:00 =====
+hid: PNP0C14
+modalias: acpi:PNP0C14:
+path: \_SB_.WMI1
+
+===== PNP0C14:01 =====
+hid: PNP0C14
+modalias: acpi:PNP0C14:
+path: \_SB_.WMI2
+
+===== PNP0C14:02 =====
+hid: PNP0C14
+modalias: acpi:PNP0C14:
+path: \_SB_.WMI3
+
+===== PNP0C14:03 =====
+hid: PNP0C14
+modalias: acpi:PNP0C14:
+path: \_SB_.WMTF
+

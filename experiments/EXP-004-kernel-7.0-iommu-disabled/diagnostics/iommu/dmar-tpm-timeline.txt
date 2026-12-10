@@ -1,0 +1,30 @@
+[    0.000000] [HOSTNAME] kernel: Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=[REDACTED] ro quiet splash intel_iommu=off
+[    0.000000] [HOSTNAME] kernel: efi: SMBIOS=0x56fd3000 ACPI=0x57ffd000 ACPI 2.0=0x57ffd014 ESRT=0x56e63000 MOKvar=0x56e48000 INITRD=0x49c9c998 RNG=0x57fc7f98 TPMEventLog=0x478ec018 
+[    0.000000] [HOSTNAME] kernel: TPM Final Events table not present
+[    0.018337] [HOSTNAME] kernel: ACPI: SSDT 0x0000000057FFA000 0004B7 (v02 LENOVO Tpm2Tabl 00001000 INTL 20141107)
+[    0.018345] [HOSTNAME] kernel: ACPI: TPM2 0x0000000057FF8000 000034 (v03 LENOVO TP-N1E   00001750 PTEC 00000002)
+[    0.018413] [HOSTNAME] kernel: ACPI: DMAR 0x0000000057FCB000 0000A8 (v01 LENOVO TP-N1E   00001750 PTEC 00000002)
+[    0.018437] [HOSTNAME] kernel: ACPI: Reserving TPM2 table memory at [mem 0x57ff8000-0x57ff8033]
+[    0.018455] [HOSTNAME] kernel: ACPI: Reserving DMAR table memory at [mem 0x57fcb000-0x57fcb0a7]
+[    0.041739] [HOSTNAME] kernel: Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=[REDACTED] ro quiet splash intel_iommu=off
+[    0.041830] [HOSTNAME] kernel: DMAR: IOMMU disabled
+[    0.114492] [HOSTNAME] kernel: DMAR: Host address width 39
+[    0.114493] [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed90000 flags: 0x0
+[    0.114506] [HOSTNAME] kernel: DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap 1c0000c40660462 ecap 7e3ff0505e
+[    0.114509] [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1
+[    0.114513] [HOSTNAME] kernel: DMAR: dmar1: reg_base_addr fed91000 ver 1:0 cap d2008c40660462 ecap f050da
+[    0.114516] [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005749f000 end: 0x000000574befff
+[    0.114518] [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005a000000 end: 0x0000005e7fffff
+[    0.114520] [HOSTNAME] kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 1
+[    0.114522] [HOSTNAME] kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000
+[    0.114523] [HOSTNAME] kernel: DMAR-IR: x2apic is disabled because BIOS sets x2apic opt out bit.
+[    0.114524] [HOSTNAME] kernel: DMAR-IR: Use 'intremap=no_x2apic_optout' to override the BIOS setting.
+[    0.116135] [HOSTNAME] kernel: DMAR-IR: Enabled IRQ remapping in xapic mode
+[    0.304914] [HOSTNAME] kernel: pci 0000:00:02.0: DMAR: Disabling IOMMU for graphics on this chipset
+[    2.319525] [HOSTNAME] kernel: iommu: Default domain type: Translated
+[    2.319525] [HOSTNAME] kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+[    6.937415] [HOSTNAME] systemd[1]: systemd 255.4-1ubuntu8.19 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    7.388176] [HOSTNAME] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.412388] [HOSTNAME] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.414012] [HOSTNAME] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.471341] [HOSTNAME] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
