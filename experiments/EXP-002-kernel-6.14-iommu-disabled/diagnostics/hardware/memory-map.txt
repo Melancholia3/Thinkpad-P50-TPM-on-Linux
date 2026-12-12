@@ -1,0 +1,92 @@
+00000000-00000fff : Reserved
+00001000-00057fff : System RAM
+00058000-00058fff : Reserved
+00059000-0009cfff : System RAM
+0009d000-000fffff : Reserved
+  000a0000-000effff : PCI Bus 0000:00
+    000c0000-000dffff : 0000:00:02.0
+  000f0000-000fffff : System ROM
+00100000-427ff017 : System RAM
+427ff018-4280fc57 : System RAM
+4280fc58-42810017 : System RAM
+42810018-42820057 : System RAM
+42820058-42821017 : System RAM
+42821018-4283a857 : System RAM
+4283a858-4283afff : System RAM
+4283b000-42849fff : ACPI Tables
+4284a000-4bdc1fff : System RAM
+4bdc2000-4bdc2fff : ACPI Non-volatile Storage
+4bdc3000-4be0cfff : Reserved
+4be0d000-4ead4fff : System RAM
+4ead5000-4eb65fff : Reserved
+4eb66000-4ff22fff : System RAM
+4ff23000-4ff23fff : Reserved
+4ff24000-55721fff : System RAM
+55722000-57f28fff : Reserved
+57f29000-57fbdfff : ACPI Non-volatile Storage
+57fbe000-57ffdfff : ACPI Tables
+57ffe000-57ffefff : System RAM
+57fff000-580fffff : Reserved
+  57fff000-57ffffff : MSFT0101:00
+    57fff000-57ffffff : MSFT0101:00
+58600000-5e7fffff : Reserved
+  5a800000-5e7fffff : Graphics Stolen Memory
+5e800000-febfffff : PCI Bus 0000:00
+  60000000-81ffffff : PCI Bus 0000:05
+  90000000-9fffffff : 0000:00:02.0
+  a0000000-b60fffff : PCI Bus 0000:05
+  c0000000-d1ffffff : PCI Bus 0000:01
+    c0000000-cfffffff : 0000:01:00.0
+    d0000000-d1ffffff : 0000:01:00.0
+  d2000000-d2ffffff : 0000:00:02.0
+  d3000000-d40fffff : PCI Bus 0000:01
+    d3000000-d3ffffff : 0000:01:00.0
+      d3000000-d3ffffff : nvidia
+    d4000000-d4003fff : 0000:01:00.1
+      d4000000-d4003fff : ICH HD audio
+    d4080000-d40fffff : 0000:01:00.0
+  d4100000-d4afffff : PCI Bus 0000:02
+  d4b00000-d4bfffff : PCI Bus 0000:04
+    d4b00000-d4b01fff : 0000:04:00.0
+      d4b00000-d4b01fff : iwlwifi
+  d4c00000-d55fffff : PCI Bus 0000:02
+  d5600000-d561ffff : 0000:00:1f.6
+    d5600000-d561ffff : e1000e
+  d5620000-d562ffff : 0000:00:14.0
+    d5620000-d562ffff : xhci-hcd
+  d5630000-d563ffff : 0000:00:1f.3
+  d5640000-d5643fff : 0000:00:1f.3
+    d5640000-d5643fff : ICH HD audio
+  d5644000-d5647fff : 0000:00:1f.2
+  d5648000-d5649fff : 0000:00:17.0
+    d5648000-d5649fff : ahci
+  d564a000-d564afff : 0000:00:14.2
+    d564a000-d564afff : Intel PCH thermal driver
+  d564b000-d564bfff : 0000:00:16.0
+    d564b000-d564bfff : mei_me
+  d564c000-d564c7ff : 0000:00:17.0
+    d564c000-d564c7ff : ahci
+  d564d000-d564d0ff : 0000:00:1f.4
+  d564e000-d564e0ff : 0000:00:17.0
+    d564e000-d564e0ff : ahci
+  e0000000-efffffff : PCI ECAM 0000 [bus 00-ff]
+    e00fa000-e00fafff : Reserved
+    e00fd000-e00fdfff : Reserved
+  fdc6000c-fdc6000f : iTCO_wdt
+  fe000000-fe010fff : Reserved
+  feb00000-febfffff : pnp 00:01
+fec00000-fec003ff : IOAPIC 0
+fed00000-fed003ff : HPET 0
+  fed00000-fed003ff : PNP0103:00
+fed10000-fed13fff : pnp 00:01
+fed18000-fed18fff : pnp 00:01
+fed19000-fed19fff : pnp 00:01
+fed40000-fed40fff : MSFT0101:00
+fed90000-fed90fff : dmar0
+fed91000-fed91fff : dmar1
+100000000-49f7fffff : System RAM
+  260c00000-2620f8cfc : Kernel code
+  262200000-2630b7fff : Kernel rodata
+  263200000-26367aeff : Kernel data
+  263bb1000-263ffffff : Kernel bss
+49f800000-49fffffff : RAM buffer

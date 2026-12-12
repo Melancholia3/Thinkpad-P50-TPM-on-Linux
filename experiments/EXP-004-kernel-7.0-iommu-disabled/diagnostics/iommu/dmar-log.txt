@@ -1,0 +1,20 @@
+dic 10 15:55:38 [HOSTNAME] kernel: Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=[REDACTED] ro quiet splash intel_iommu=off
+dic 10 15:55:38 [HOSTNAME] kernel: ACPI: DMAR 0x0000000057FCB000 0000A8 (v01 LENOVO TP-N1E   00001750 PTEC 00000002)
+dic 10 15:55:38 [HOSTNAME] kernel: ACPI: Reserving DMAR table memory at [mem 0x57fcb000-0x57fcb0a7]
+dic 10 15:55:38 [HOSTNAME] kernel: Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=[REDACTED] ro quiet splash intel_iommu=off
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: IOMMU disabled
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: Host address width 39
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed90000 flags: 0x0
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap 1c0000c40660462 ecap 7e3ff0505e
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: dmar1: reg_base_addr fed91000 ver 1:0 cap d2008c40660462 ecap f050da
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005749f000 end: 0x000000574befff
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005a000000 end: 0x0000005e7fffff
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 1
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR-IR: x2apic is disabled because BIOS sets x2apic opt out bit.
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR-IR: Use 'intremap=no_x2apic_optout' to override the BIOS setting.
+dic 10 15:55:38 [HOSTNAME] kernel: DMAR-IR: Enabled IRQ remapping in xapic mode
+dic 10 15:55:38 [HOSTNAME] kernel: pci 0000:00:02.0: DMAR: Disabling IOMMU for graphics on this chipset
+dic 10 15:55:38 [HOSTNAME] kernel: iommu: Default domain type: Translated
+dic 10 15:55:38 [HOSTNAME] kernel: iommu: DMA domain TLB invalidation policy: lazy mode

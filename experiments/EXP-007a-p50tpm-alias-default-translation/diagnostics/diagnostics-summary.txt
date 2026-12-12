@@ -1,0 +1,7 @@
+ThinkPad P50 - System Diagnostics
+Collection date: 2026-12-12T12:10:22-05:00
+Kernel: 7.0.14-p50tpm
+IOMMU: IOMMU groups present; initialization not independently confirmed
+Architecture: x86_64
+Boot parameters: BOOT_IMAGE=/boot/vmlinuz-7.0.14-p50tpm root=UUID=[REDACTED] ro quiet splash
+Output directory: /home/melancholia/Investigatio/Thinkpad-P50-TPM-on-Linux/experiments/EXP-007a-p50tpm-alias-default-translation/diagnostics

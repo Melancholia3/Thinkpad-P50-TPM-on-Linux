@@ -1,0 +1,108 @@
+===== 0000:00:00.0 =====
+vendor: 0x8086
+device: 0x1910
+class: 0x060000
+Driver: /sys/bus/pci/drivers/skl_uncore
+
+===== 0000:00:01.0 =====
+vendor: 0x8086
+device: 0x1901
+class: 0x060400
+Driver: /sys/bus/pci/drivers/pcieport
+
+===== 0000:00:02.0 =====
+vendor: 0x8086
+device: 0x191b
+class: 0x030000
+Driver: /sys/bus/pci/drivers/i915
+
+===== 0000:00:14.0 =====
+vendor: 0x8086
+device: 0xa12f
+class: 0x0c0330
+Driver: /sys/bus/pci/drivers/xhci_hcd
+
+===== 0000:00:14.2 =====
+vendor: 0x8086
+device: 0xa131
+class: 0x118000
+Driver: /sys/bus/pci/drivers/intel_pch_thermal
+
+===== 0000:00:16.0 =====
+vendor: 0x8086
+device: 0xa13a
+class: 0x078000
+Driver: /sys/bus/pci/drivers/mei_me
+
+===== 0000:00:17.0 =====
+vendor: 0x8086
+device: 0xa102
+class: 0x010601
+Driver: /sys/bus/pci/drivers/ahci
+
+===== 0000:00:1c.0 =====
+vendor: 0x8086
+device: 0xa110
+class: 0x060400
+Driver: /sys/bus/pci/drivers/pcieport
+
+===== 0000:00:1c.2 =====
+vendor: 0x8086
+device: 0xa112
+class: 0x060400
+Driver: /sys/bus/pci/drivers/pcieport
+
+===== 0000:00:1c.4 =====
+vendor: 0x8086
+device: 0xa114
+class: 0x060400
+Driver: /sys/bus/pci/drivers/pcieport
+
+===== 0000:00:1f.0 =====
+vendor: 0x8086
+device: 0xa150
+class: 0x060100
+Driver: none
+
+===== 0000:00:1f.2 =====
+vendor: 0x8086
+device: 0xa121
+class: 0x058000
+Driver: none
+
+===== 0000:00:1f.3 =====
+vendor: 0x8086
+device: 0xa170
+class: 0x040300
+Driver: /sys/bus/pci/drivers/snd_hda_intel
+
+===== 0000:00:1f.4 =====
+vendor: 0x8086
+device: 0xa123
+class: 0x0c0500
+Driver: /sys/bus/pci/drivers/i801_smbus
+
+===== 0000:00:1f.6 =====
+vendor: 0x8086
+device: 0x15b7
+class: 0x020000
+Driver: /sys/bus/pci/drivers/e1000e
+
+===== 0000:01:00.0 =====
+vendor: 0x10de
+device: 0x13b0
+class: 0x030000
+Driver: /sys/bus/pci/drivers/nvidia
+
+===== 0000:01:00.1 =====
+vendor: 0x10de
+device: 0x0fbc
+class: 0x040300
+Driver: /sys/bus/pci/drivers/snd_hda_intel
+
+===== 0000:04:00.0 =====
+vendor: 0x8086
+device: 0x24f3
+class: 0x028000
+Driver: /sys/bus/pci/drivers/iwlwifi
+

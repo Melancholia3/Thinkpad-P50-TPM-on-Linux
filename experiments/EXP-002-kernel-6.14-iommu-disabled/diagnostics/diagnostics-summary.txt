@@ -1,0 +1,6 @@
+ThinkPad P50 - System Diagnostics
+Collection date: 2026-12-10T15:39:30-05:00
+Kernel: 6.14.0-37-generic
+IOMMU: Desactivado por parámetro de arranque
+Architecture: x86_64
+Output directory: [HOME]/Investigatio/Thinkpad-P50-TPM-on-Linux/scripts/experiments/EXP-002-kernel-6.14-iommu-disabled/diagnostics

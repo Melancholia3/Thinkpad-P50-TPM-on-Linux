@@ -1,0 +1,54 @@
+[    0.000000] [HOSTNAME] kernel: efi: SMBIOS=0x56fd3000 ACPI=0x57ffd000 ACPI 2.0=0x57ffd014 ESRT=0x56e63000 MOKvar=0x56e48000 INITRD=0x49c8fb18 RNG=0x57fc7f98 TPMEventLog=0x4283b018 
+[    0.000000] [HOSTNAME] kernel: TPM Final Events table not present
+[    0.019540] [HOSTNAME] kernel: ACPI: SSDT 0x0000000057FFA000 0004B7 (v02 LENOVO Tpm2Tabl 00001000 INTL 20141107)
+[    0.019547] [HOSTNAME] kernel: ACPI: TPM2 0x0000000057FF8000 000034 (v03 LENOVO TP-N1E   00001750 PTEC 00000002)
+[    0.019613] [HOSTNAME] kernel: ACPI: DMAR 0x0000000057FCB000 0000A8 (v01 LENOVO TP-N1E   00001750 PTEC 00000002)
+[    0.019637] [HOSTNAME] kernel: ACPI: Reserving TPM2 table memory at [mem 0x57ff8000-0x57ff8033]
+[    0.019654] [HOSTNAME] kernel: ACPI: Reserving DMAR table memory at [mem 0x57fcb000-0x57fcb0a7]
+[    0.136080] [HOSTNAME] kernel: DMAR: Host address width 39
+[    0.136082] [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed90000 flags: 0x0
+[    0.136093] [HOSTNAME] kernel: DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap 1c0000c40660462 ecap 7e3ff0505e
+[    0.136096] [HOSTNAME] kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1
+[    0.136100] [HOSTNAME] kernel: DMAR: dmar1: reg_base_addr fed91000 ver 1:0 cap d2008c40660462 ecap f050da
+[    0.136102] [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005749f000 end: 0x000000574befff
+[    0.136104] [HOSTNAME] kernel: DMAR: RMRR base: 0x0000005a000000 end: 0x0000005e7fffff
+[    0.136107] [HOSTNAME] kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 1
+[    0.136108] [HOSTNAME] kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000
+[    0.136110] [HOSTNAME] kernel: DMAR-IR: x2apic is disabled because BIOS sets x2apic opt out bit.
+[    0.136111] [HOSTNAME] kernel: DMAR-IR: Use 'intremap=no_x2apic_optout' to override the BIOS setting.
+[    0.137717] [HOSTNAME] kernel: DMAR-IR: Enabled IRQ remapping in xapic mode
+[    0.321568] [HOSTNAME] kernel: pci 0000:00:02.0: DMAR: Disabling IOMMU for graphics on this chipset
+[    0.334463] [HOSTNAME] kernel: iommu: Default domain type: Translated
+[    0.334463] [HOSTNAME] kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.395074] [HOSTNAME] kernel: DMAR: No ATSR found
+[    0.395075] [HOSTNAME] kernel: DMAR: No SATC found
+[    0.395077] [HOSTNAME] kernel: DMAR: dmar1: Using Queued invalidation
+[    0.395160] [HOSTNAME] kernel: pci 0000:00:00.0: Adding to iommu group 0
+[    0.395177] [HOSTNAME] kernel: pci 0000:00:01.0: Adding to iommu group 1
+[    0.395196] [HOSTNAME] kernel: pci 0000:00:14.0: Adding to iommu group 2
+[    0.395206] [HOSTNAME] kernel: pci 0000:00:14.2: Adding to iommu group 2
+[    0.395221] [HOSTNAME] kernel: pci 0000:00:16.0: Adding to iommu group 3
+[    0.395232] [HOSTNAME] kernel: pci 0000:00:17.0: Adding to iommu group 4
+[    0.395254] [HOSTNAME] kernel: pci 0000:00:1c.0: Adding to iommu group 5
+[    0.395277] [HOSTNAME] kernel: pci 0000:00:1c.2: Adding to iommu group 6
+[    0.395293] [HOSTNAME] kernel: pci 0000:00:1c.4: Adding to iommu group 7
+[    0.395318] [HOSTNAME] kernel: pci 0000:00:1f.0: Adding to iommu group 8
+[    0.395329] [HOSTNAME] kernel: pci 0000:00:1f.2: Adding to iommu group 8
+[    0.395340] [HOSTNAME] kernel: pci 0000:00:1f.3: Adding to iommu group 8
+[    0.395351] [HOSTNAME] kernel: pci 0000:00:1f.4: Adding to iommu group 8
+[    0.395362] [HOSTNAME] kernel: pci 0000:00:1f.6: Adding to iommu group 9
+[    0.395368] [HOSTNAME] kernel: pci 0000:01:00.0: Adding to iommu group 1
+[    0.395373] [HOSTNAME] kernel: pci 0000:01:00.1: Adding to iommu group 1
+[    0.395395] [HOSTNAME] kernel: pci 0000:04:00.0: Adding to iommu group 10
+[    0.396221] [HOSTNAME] kernel: DMAR: Intel(R) Virtualization Technology for Directed I/O
+[    0.485166] [HOSTNAME] kernel: DMAR: DRHD: handling fault status reg 3
+[    0.485170] [HOSTNAME] kernel: DMAR: [DMA Read NO_PASID] Request device [00:12.4] fault addr 0x57fff000 [fault reason 0x02] Present bit in context entry is clear
+[    2.724221] [HOSTNAME] kernel: tpm tpm0: Operation Timed out
+[    5.202603] [HOSTNAME] kernel: tpm tpm0: Operation Timed out
+[    5.202611] [HOSTNAME] kernel: tpm_crb MSFT0101:00: probe with driver tpm_crb failed with error -62
+[    5.269821] [HOSTNAME] kernel: ima: No TPM chip found, activating TPM-bypass!
+[    7.416003] [HOSTNAME] systemd[1]: systemd 255.4-1ubuntu8.19 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    7.812742] [HOSTNAME] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.836224] [HOSTNAME] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.837640] [HOSTNAME] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.900286] [HOSTNAME] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
