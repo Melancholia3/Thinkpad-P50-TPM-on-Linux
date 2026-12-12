@@ -1,8 +1,11 @@
 # ThinkPad-P50-TPM-on-Linux
 
+Indie investigation into why VT-d fails on the Lenovo Thinkpad P50 in linux 
+
 ## Status
-### December 10 2026
-Research Started, Neither the cause nor a solution has been found yet (See [more detailed status](docs/status.md) )
+### Last Updated: December 12 2026
+Fault reason for TPM changed thanks to custom kernel (See [more detailed status](docs/status.md) )
+The investigation is stil ongoing
 
 ## About
 
@@ -32,14 +35,37 @@ This changed when i booted with intel_iommu=off thorug GRUB, doing this made the
 I reproduced this behaviour on Kernel 6.14.0-37 and 7.0.0-44
 
 ## Current Findings
-- Issue has been only reproduced  on Linux kernel 6.14.0-37 and 7.0.0-44.
+- Issue has been only reproduced on Linux kernel 6.14.0-37, 7.0.0-44 and a custom kernel 7.0.14-p50tpm (see [Patches](/patches/README.md)).
 - TPM 2.0 initialize only when IOMMU is disabled in the tested configurations
 - DMAR fault references PCI requester ID 00:12.4, this PCI device doesn't appear in normal PCI enumeration
+- The TPM and its TCG event log were accessible when IOMMU was disabled.
 - The reported DMA fault address 0x57fff000 matches the TPM2 ACPI control address.
 - During testing, the TPM and its TCG event log were accessible only when IOMMU was disabled.
 - Related reports involving ThinkPad P50, P70, and P50s systems have been identified. (See [References and related resources](docs/references.md) for all the inforrmation recompiled on this investigation)
 
 For the moment, there isn't any evidence nor proof of a confirmed cause for this error
+
+Experimental DMA Alias Investigation
+
+An experimental kernel modification was introduced in drivers/pci/quirks.c, registering requester ID 00:12.4 as a DMA alias of the Intel MEI controller at 00:16.0 (8086:a13a).
+
+The modification was tested in a custom kernel based on Ubuntu's linux-hwe-7.0 source package.
+
+Observed results:
+
+The kernel confirmed registration of the DMA alias.
+
+The observed DMAR fault reason changed from 0x02 to 0x06.
+
+The TPM initialization failure persisted.
+
+The TPM device remained unavailable.
+
+This experiment demonstrated a change in the observed IOMMU fault behavior, but did not establish that a valid IOMMU context or memory mapping had been created.
+
+It also does not prove that the Intel MEI controller is the physical origin of the DMA transaction.
+
+[See Experimental Log](/experiments/) and [ACPI Analysis.](/docs/acpi-analysis.md)
 
 ## Test Hardware
 
