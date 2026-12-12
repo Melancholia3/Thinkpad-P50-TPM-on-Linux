@@ -1,11 +1,13 @@
 # Investigación sobre la interacción entre Intel VT-d (IOMMU) y TPM 2.0 en Lenovo ThinkPad P50
 
-**Fecha de actualización:** 10 de diciembre de 2026  
+**Fecha de actualización:** 12 de diciembre de 2026  
 **Estado:** Investigación en curso  
 **Plataforma:** Lenovo ThinkPad P50  
 **Sistema operativo:** Linux Mint 22.3
 
 ---
+
+Este documento esta hecho en español para facilitarme la escritura y retraduccion al ingles posterior
 
 ##  Resumen
 
@@ -145,6 +147,52 @@ Estos mensajes indican que la inicialización del dispositivo TPM no finalizó c
 
 La coincidencia temporal entre ambos eventos no demuestra que uno sea la causa directa del otro.
 
+### EXP-007a: Kernel personalizado y DMA Alias
+
+Tras los experimentos iniciales, se desarrolló un kernel personalizado para investigar el comportamiento del requester ID `00:12.4`.
+
+La modificación se realizó sobre el archivo `drivers/pci/quirks.c`, utilizando `pci_add_dma_alias()` para registrar el identificador `00:12.4` como alias DMA del dispositivo Intel Management Engine Interface (MEI).
+
+**Información de compilación:**
+
+| Componente | Valor |
+|---|---|
+| Kernel base | Ubuntu HWE `linux-hwe-7.0` |
+| Versión base | `7.0.0-44.44` |
+| Kernel personalizado | `7.0.14-p50tpm` |
+| Archivo modificado | `drivers/pci/quirks.c` |
+| Dispositivo PCI | `00:16.0` |
+| Vendor/device ID | `8086:a13a` |
+| DMA alias registrado | `00:12.4` |
+
+Durante el arranque, el kernel confirmó el registro del alias:
+
+```text
+pci 0000:00:16.0: [8086:a13a]
+pci 0000:00:16.0: Enabling fixed DMA alias to 12.4
+pci 0000:00:16.0: Adding to iommu group 3
+```
+
+**Cambio observado en el fallo DMAR:**
+
+| Característica | EXP-001 a EXP-006 | EXP-007a |
+|---|---|---|
+| Requester ID | `00:12.4` | `00:12.4` |
+| Dirección DMA | `0x57fff000` | `0x57fff000` |
+| Fault reason | `0x02` | `0x06` |
+| Descripción | Present bit in context entry is clear | PTE Read access is not set |
+| Inicialización TPM | Falla | Falla |
+
+El registro del alias coincidió con un cambio en la razón del fallo IOMMU, de `0x02` a `0x06`.
+
+Sin embargo, el TPM continuó presentando timeouts y no se generaron los dispositivos `/dev/tpm0` ni `/dev/tpmrm0`.
+
+El resultado demuestra que la modificación alteró el comportamiento observado del IOMMU, pero no confirma que el contexto de traducción ni el mapeo de memoria esperado se hayan configurado correctamente.
+
+Tampoco demuestra que el dispositivo MEI sea el origen físico de la transacción DMA.
+
+**Estado:** Alias registrado correctamente; fallo de inicialización TPM persistente.
+
 ## Análisis ACPI y DMAR
 
 ### Tabla TPM2
@@ -193,7 +241,23 @@ Su declaración contiene:
 Dentro de esta región aparecen los campos `MERV`, `PTTS` y `PTTB`.
 
 Su comportamiento y su posible relación con Intel PTT todavía requieren análisis adicional.
+## Modificación experimental del kernel Linux
 
+Como parte de la investigación se construyó un kernel personalizado basado en Ubuntu HWE `linux-hwe-7.0`.
+
+La modificación se realizó en `drivers/pci/quirks.c`, donde se añadió un PCI fixup para el dispositivo Intel MEI identificado como `00:16.0` (`8086:a13a`).
+
+El fixup utiliza `pci_add_dma_alias()` para registrar el requester ID `00:12.4` como alias DMA del dispositivo.
+
+La finalidad de esta modificación fue investigar si asociar ambos identificadores alteraba el comportamiento del IOMMU durante el acceso a la dirección `0x57fff000`.
+
+El kernel resultante fue identificado como `7.0.14-p50tpm`.
+
+La prueba permitió observar un cambio en la razón del fallo DMAR, aunque no consiguió restaurar la inicialización del TPM.
+
+Esta modificación debe considerarse una intervención experimental y no una solución confirmada.
+
+El código del parche y los detalles de compilación deben mantenerse disponibles en el repositorio para permitir su revisión y reproducción.
 ## Estado del TPM y registro de eventos
 
 Cuando IOMMU se encuentra deshabilitado, el dispositivo TPM aparece disponible mediante:
@@ -234,17 +298,25 @@ Durante la investigación se comprobó que algunos de estos requisitos ya estaba
 
 Este documento investiga el problema de plataforma y no afirma que el equipo haya superado una validación completa de Easy Anti-Cheat V2.
 
-##  Discusión
+## Discusión
 
-Los experimentos demuestran una correlación reproducible entre habilitar Intel IOMMU y el fallo de inicialización del TPM en la configuración probada.
+Los experimentos iniciales demuestran una correlación reproducible entre habilitar Intel IOMMU y el fallo de inicialización del TPM en la configuración probada.
 
 La presencia del fallo DMAR asociado a `00:12.4` y su coincidencia de dirección con el registro TPM2 constituyen elementos importantes para continuar la investigación.
 
-Sin embargo, todavía existen varias incógnitas:
+La intervención experimental mediante un kernel personalizado aportó una observación adicional: después de registrar un DMA alias desde el dispositivo MEI `00:16.0`, la razón del fallo IOMMU cambió de `0x02` a `0x06`.
 
-- No se ha identificado el origen de `00:12.4`.
+A pesar de este cambio, la inicialización del TPM continuó fallando.
+
+Este comportamiento plantea nuevas preguntas sobre la creación de context entries, las tablas de páginas del IOMMU y los permisos de acceso asociados al requester ID.
+
+Todavía existen varias incógnitas:
+
+- No se ha identificado el origen físico o de firmware de `00:12.4`.
 - No se ha determinado quién inicia la operación DMA.
 - No se ha demostrado que el acceso DMA esté relacionado directamente con el TPM.
+- No se ha verificado que el alias produzca el contexto IOMMU esperado.
+- No se ha confirmado que el mapeo de memoria tenga los permisos necesarios.
 - No se ha determinado si el problema se origina en firmware, hardware o interacción con el kernel.
 
 Por tanto, cualquier explicación causal debe considerarse una hipótesis hasta contar con evidencia adicional.
@@ -258,21 +330,41 @@ Esta investigación presenta varias limitaciones:
 - No se ha identificado el origen del requester ID `00:12.4`.
 - No se ha demostrado una relación causal entre el fallo DMAR y el timeout del TPM.
 - Los reportes de otros ThinkPad corresponden a plataformas y configuraciones diferentes.
+- La modificación del kernel mediante DMA alias no ha demostrado que el requester ID `00:12.4` corresponda físicamente al dispositivo MEI.
+- No se ha verificado la validez del contexto IOMMU ni de las entradas de las tablas de páginas asociadas al alias.
+- El cambio de fault reason de `0x02` a `0x06` no representa una resolución del problema.
+- El comportamiento del kernel personalizado en modo IOMMU passthrough todavía está pendiente de evaluación.
+- La compatibilidad del kernel personalizado con Easy Anti-Cheat V2 no ha sido comprobada.
 - No se ha identificado una solución definitiva.
 
 Los resultados no deben generalizarse a todos los equipos ThinkPad ni a todas las distribuciones Linux.
 
 ##  Conclusiones y trabajo futuro
 
-La investigación ha permitido reproducir un fallo de inicialización de TPM 2.0 al habilitar Intel IOMMU en el ThinkPad P50 estudiado.
+## Conclusiones y trabajo futuro
+
+La investigación ha permitido reproducir un fallo de inicialización de TPM 2.0 al habilitar Intel IOMMU en el Lenovo ThinkPad P50 estudiado.
 
 También se identificó una coincidencia entre la dirección de control de la tabla TPM2 y la dirección reportada por un fallo DMAR asociado al requester ID `00:12.4`.
 
 El análisis de las tablas ACPI permitió documentar estructuras relevantes para continuar investigando la interacción entre firmware, DMA remapping y TPM.
 
-No obstante, todavía no se ha establecido una causa raíz ni una solución que permita utilizar ambas tecnologías simultáneamente.
+Posteriormente, se desarrolló un kernel personalizado que registra `00:12.4` como DMA alias del dispositivo MEI `00:16.0`.
 
-Las próximas etapas se centrarán en identificar el origen de `00:12.4`, profundizar en el análisis AML y estudiar la interacción entre el controlador TPM CRB, Intel VT-d y el firmware de la plataforma.
+Esta intervención produjo un cambio observable en la razón del fallo IOMMU, pasando de `0x02` a `0x06`. Sin embargo, el TPM continuó sin inicializarse.
+
+Este resultado constituye una nueva evidencia experimental, pero todavía no permite determinar el origen de la transacción DMA ni establecer una causa raíz.
+
+Las próximas etapas se centrarán en:
+
+- Evaluar el comportamiento del kernel personalizado con IOMMU passthrough.
+- Investigar el contexto IOMMU y las tablas de páginas asociadas al alias.
+- Identificar el origen del requester ID `00:12.4`.
+- Profundizar en el análisis AML y la región `MENV`.
+- Examinar la interacción entre el controlador TPM CRB, Intel VT-d y el firmware de la plataforma.
+- Determinar si existe una modificación que permita utilizar TPM 2.0 e IOMMU simultáneamente sin comprometer el funcionamiento del sistema.
+
+La investigación permanece abierta y no se ha identificado una solución definitiva.
 
 ---
 

@@ -1,6 +1,6 @@
 # ACPI and DMAR Analysis
 
-**Last updated:** December 10, 2026  
+**Last updated:** December 12, 2026  
 **Status:** Ongoing investigation
 
 ## 1. Purpose
@@ -106,6 +106,8 @@ The inspected RMRR entries included reserved memory regions associated with:
 - USB controller `00:14.0`.
 - Integrated graphics device `00:02.0`.
 
+No inspected RMRR region was found to cover the address `0x57fff000`.
+
 These entries are part of the platform's firmware-provided DMA remapping configuration.
 
 ### 4.3 Requester ID `00:12.4`
@@ -126,6 +128,39 @@ The requester ID `00:12.4` is noteworthy for several reasons:
 These observations leave the origin of the requester ID unresolved.
 
 The absence of a matching Device Scope entry in the inspected table does not, by itself, identify the hardware component responsible for the transaction.
+
+### 4.4 DMA Alias Investigation (EXP-007a)
+
+A custom kernel experiment was conducted to investigate whether registering a DMA alias for requester ID `00:12.4` would change the observed IOMMU fault.
+
+The experiment added a PCI DMA alias from the Intel Management Engine Interface (MEI) device:
+
+- PCI device: `00:16.0`
+- Vendor/device ID: `8086:a13a`
+- Alias requester ID: `00:12.4`
+
+The kernel log confirmed that the alias was registered:
+
+```text
+pci 0000:00:16.0: Enabling fixed DMA alias to 12.4
+pci 0000:00:16.0: Adding to iommu group 3
+```
+
+With this custom kernel, the observed fault changed from reason `0x02` to reason `0x06`.
+
+The latter was reported as:
+
+```text
+PTE Read access is not set
+```
+
+The fault continued to identify the same requester ID and DMA address.
+
+Despite this change, TPM initialization still failed with error `-62`, and no `/dev/tpm0` or `/dev/tpmrm0` device became available.
+
+This result demonstrates that registering the alias changed the reported fault condition. However, it does not establish that the expected IOMMU context and memory mapping were correctly created, nor does it prove that the MEI device is the physical origin of the DMA transaction.
+
+The relationship between the alias, the resulting IOMMU translation state, and the TPM initialization failure remains unresolved.
 
 ## 5. SSDT Analysis, MENV Operation Region
 
@@ -161,10 +196,16 @@ The current investigation has identified the following observations:
 4. The fault identifies requester ID `00:12.4`.
 5. No corresponding PCI device or Device Scope entry was found during the inspections performed.
 6. TPM initialization fails in the tested configurations when IOMMU is enabled.
+7. In EXP-001 through EXP-006, the observed fault reason was `0x02`.
+8. In EXP-007a, a custom kernel registered a DMA alias from MEI device `00:16.0` to requester ID `00:12.4`.
+9. After registering the alias, the reported fault reason changed to `0x06`, while the DMA address and requester ID remained unchanged.
+10. TPM initialization continued to fail in EXP-007a.
 
 These findings suggest that the relationship between firmware-provided device descriptions, DMA remapping, and TPM initialization deserves further investigation.
 
-However, the available evidence does not establish that the TPM itself generated the DMA request or that the DMAR fault is the direct cause of the TPM initialization timeout.
+The change in fault reason following the alias experiment is an important observation. However, it does not establish that the IOMMU translation context or memory mappings are correct.
+
+The available evidence does not establish that the TPM itself generated the DMA request, that MEI is its physical origin, or that the DMAR fault is the direct cause of the TPM initialization timeout.
 
 ## 7. Open Questions
 
@@ -174,8 +215,11 @@ The following questions remain unresolved:
 - Why does the IOMMU report a DMA access at the TPM2 control address?
 - Is the reported DMA fault directly related to the TPM CRB initialization timeout?
 - Does the `MENV` operation region participate in Intel PTT initialization?
+- Does the DMA alias cause the expected IOMMU context entry to be created for requester ID `00:12.4`?
+- Why does the fault reason change from `0x02` to `0x06` after registering the alias?
+- Is the relevant memory mapping present with the required read permissions?
+- Does IOMMU passthrough mode change the behavior of the custom-kernel alias experiment?
 - Is there a firmware defect or an incompatibility in the interaction between ACPI, VT-d, and the Linux kernel?
-- Could additional firmware tables or AML methods explain the observed behavior?
 
 ## 8. Pending Analysis
 
@@ -186,6 +230,8 @@ Further investigation should focus on:
 - Investigating the `MENV` operation region and its fields.
 - Comparing firmware behavior with related ThinkPad reports.
 - Examining the interaction between the TPM CRB driver and IOMMU initialization.
+- Verifying the IOMMU context and page-table mapping associated with the aliased requester.
+- Repeating the custom-kernel alias experiment with IOMMU passthrough enabled (EXP-007).
 - Determining whether the observed DMA fault and TPM timeout share a common cause.
 
 ## 9. Current Conclusion
@@ -194,4 +240,8 @@ The ACPI analysis has identified a notable address correspondence between the TP
 
 It has also identified an unresolved requester ID, `00:12.4`, which does not appear in the inspected PCI enumeration or DMAR Device Scope entries.
 
-These findings provide useful directions for further investigation, but they are not sufficient to establish the origin of the DMA transaction or the root cause of the TPM initialization failure.
+The EXP-007a custom-kernel experiment demonstrated that registering a DMA alias from MEI device `00:16.0` changes the reported IOMMU fault reason from `0x02` to `0x06`. However, TPM initialization continues to fail.
+
+This result provides an additional direction for investigating the relationship between PCI DMA aliases, IOMMU translation contexts, and Intel PTT initialization.
+
+The available evidence is not sufficient to establish the physical origin of the DMA transaction, validate the resulting memory translation, or determine the root cause of the TPM initialization failure.
